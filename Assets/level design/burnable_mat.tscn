@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cxt570oepq8ve"]
+
+[ext_resource type="Script" uid="uid://bxvaxawyre5td" path="res://levels/burnable_mat.gd" id="1_l14aw"]
+[ext_resource type="Texture2D" uid="uid://ci6nxmaes0tqi" path="res://Assets/crate/untitled-pixel-art@4x.png" id="2_2byu2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l14aw"]
+albedo_texture = ExtResource("2_2byu2")
+uv1_scale = Vector3(3, 2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b23pe"]
+material = SubResource("StandardMaterial3D_l14aw")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0lxyv"]
+
+[node name="BurnableMAT" type="StaticBody3D" unique_id=1658317937]
+script = ExtResource("1_l14aw")
+
+[node name="woodmesh" type="MeshInstance3D" parent="." unique_id=1791310292]
+mesh = SubResource("BoxMesh_b23pe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1000523158]
+shape = SubResource("BoxShape3D_0lxyv")
